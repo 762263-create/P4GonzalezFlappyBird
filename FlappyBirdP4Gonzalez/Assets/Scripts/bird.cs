@@ -6,13 +6,12 @@ public class bird : MonoBehaviour
 {
 
     //Create the variable for the bird
+    // Start is called before the first frame update
+    private Rigidbody2D rb2d;
     public float upForce = 200f;
-
-
     private bool isDead = false;
     private Animator anim;
-    private Rigidbody2D rb2d;
-    
+
 
     // Start is called before the first frame update
     void Start()
@@ -24,24 +23,32 @@ public class bird : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isDead == false)
+       //Check if the player presses the space bar or clicks the mouse button for movement
+       if (isDead == false)
         {
-            if (Input.GetMouseButtonDown(0)) 
-            {
-                rb2d.velocity = Vector2.zero;
-                rb2d.AddForce(new Vector2(0, upForce));
+
+
+       if(Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+        {
+            //check if the bird is dead, if so, return and do not allow any further movement
+            //Reset the velocity of the bird to zero
+            rb2d.velocity = Vector2.zero;
+
+            //Add an upward force to the bird
+            rb2d.AddForce(new Vector2(0, upForce));
                 //Play the flap animation
                 anim.SetTrigger("Flap");
             }
+
         }
     }
-
-    void OnCollisionEnter2D()
-    {
-        isDead = true;
+    
+     void OnCollisionEnter2D()
+{
+    //Set the bird to dead
+    isDead = true;
         //Play the die animation
         anim.SetTrigger("Dead");
-    }
-}
-
-     
+   
+   }
+}  
