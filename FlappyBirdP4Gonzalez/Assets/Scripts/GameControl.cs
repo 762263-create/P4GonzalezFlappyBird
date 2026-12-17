@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.UI;
 
 public class GameControl : MonoBehaviour
 {
@@ -10,6 +12,10 @@ public class GameControl : MonoBehaviour
     public GameObject gameOverText;
     public bool gameOver = false;
     public static GameControl instance;
+
+    public float scrollSpeed = -1.5f;
+    private float score = 0;
+    public Text scoreText;
 
     //Awake is called before the first function
     void Awake()
@@ -45,6 +51,16 @@ public class GameControl : MonoBehaviour
         }
     }
 
+
+    public void BirdScored()
+    {
+        //checks if the game is over, if so, return and do not allow any further scoring
+        if (gameOver)
+            return;
+        //if the game is not over, Add 1 to the score
+        score++;
+        scoreText.text = "Score: " + score.ToString();
+    }
 
     public void BirdDied()
     {

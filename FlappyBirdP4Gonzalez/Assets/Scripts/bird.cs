@@ -45,6 +45,9 @@ public class bird : MonoBehaviour
     
      void OnCollisionEnter2D()
 {
+        //Im going to set velocity to zero when the bird collides with an object so it stops moving
+        rb2d.velocity = Vector2.zero;
+
     //Set the bird to dead
     isDead = true;
         //Play the die animation
